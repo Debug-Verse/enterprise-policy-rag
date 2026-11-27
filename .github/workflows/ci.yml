@@ -1,0 +1,22 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    env:
+      # CI runs fully offline & deterministic: LSA embeddings, lexical reranker,
+      # extractive generator. Safety gates (authz/PII/injection) must still pass.
+      POLICY_RAG__LLM__PROVIDER: offline
+      POLICY_RAG__EMBEDDINGS__BACKEND: lsa
+      POLICY_RAG__RERANKER__BACKEND: lexical
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -e ".[dev,api]"
+      - run: pytest
+      - name: RAG evaluation release gates
+        run: python -m policy_rag.cli eval
+      - uses: actions/upload-artifact@v4
+        with: { name: eval-report, path: eval/results/report.md }

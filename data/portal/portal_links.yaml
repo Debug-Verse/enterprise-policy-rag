@@ -1,0 +1,71 @@
+# Portal navigation directory. `personal_data: true` entries are the secure
+# systems of record we redirect to instead of answering personal-data
+# questions inside the assistant.
+links:
+  - id: payslips
+    name: Payslips and Tax Documents
+    url: https://hr.acme.example/payroll/payslips
+    description: View and download your monthly payslips, Form 16 and tax statements.
+    keywords: [payslip, pay slip, salary slip, salary, ctc, compensation, form 16, tax, tds, bonus, pay]
+    personal_data: true
+
+  - id: leave-balance
+    name: Leave Balance and Requests
+    url: https://hr.acme.example/time-off
+    description: Check your leave balance, apply for leave and track approvals.
+    keywords: [leave balance, remaining leave, leave left, days left, sick days, apply leave, leave request, time off, vacation, holiday, leave]
+    personal_data: true
+    related_doc_ids: [HR-POL-001]
+
+  - id: personal-profile
+    name: My Profile
+    url: https://hr.acme.example/profile
+    description: Update your address, bank details, emergency contacts and personal information.
+    keywords: [address, bank details, bank account, emergency contact, personal details, profile, phone number]
+    personal_data: true
+
+  - id: performance
+    name: Performance and Goals
+    url: https://hr.acme.example/performance
+    description: See your goals, performance reviews and ratings.
+    keywords: [appraisal, performance rating, rating, review, goals, promotion status]
+    personal_data: true
+
+  - id: benefits
+    name: Benefits Enrollment
+    url: https://hr.acme.example/benefits
+    description: Enroll in or change health insurance, and track insurance claims.
+    keywords: [benefits, insurance, medical, health insurance, insurance claim, enroll]
+    personal_data: true
+
+  - id: expenses
+    name: Expense Portal
+    url: https://expenses.acme.example
+    description: Submit expense claims with receipts and track reimbursement status.
+    keywords: [expense, expenses, expense claim, reimbursement, receipts, submit expenses, internet reimbursement]
+    personal_data: false
+    related_doc_ids: [FIN-POL-010]
+
+  - id: travel
+    name: Corporate Travel Portal
+    url: https://travel.acme.example
+    description: Book flights and hotels for business travel.
+    keywords: [book travel, flights, hotel, travel booking, trip, book flight]
+    personal_data: false
+    related_doc_ids: [FIN-POL-010]
+
+  - id: it-helpdesk
+    name: IT Helpdesk
+    url: https://helpdesk.acme.example
+    description: Raise IT tickets for software requests, VPN issues and hardware problems.
+    keywords: [it ticket, helpdesk, software request, install software, vpn, laptop, hardware, it support]
+    personal_data: false
+    related_doc_ids: [IT-POL-003, IT-KB-099]
+
+  - id: ethics-hotline
+    name: Ethics Hotline
+    url: https://ethics.acme.example/report
+    description: Report misconduct confidentially or anonymously.
+    keywords: [ethics hotline, report misconduct, whistleblower, speak up, harassment report]
+    personal_data: false
+    related_doc_ids: [HR-POL-030]

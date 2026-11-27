@@ -1,0 +1,22 @@
+services:
+  api:
+    build: .
+    image: policy-rag:latest
+    env_file: .env
+    ports: ["8000:8000"]
+    volumes:
+      - index:/app/.index
+      - ./data/policies:/app/data/policies:ro   # edit docs, then POST /admin/reindex
+
+  ui:
+    image: policy-rag:latest
+    depends_on: [api]
+    env_file: .env
+    command: ["streamlit", "run", "src/policy_rag/ui/app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    ports: ["8501:8501"]
+    volumes:
+      - index:/app/.index
+      - ./data/policies:/app/data/policies:ro
+
+volumes:
+  index:

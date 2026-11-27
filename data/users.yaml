@@ -1,0 +1,37 @@
+# Demo identities. In production these claims come from your IdP (OIDC/SAML
+# JWT): roles, department, country of employment and data clearance.
+users:
+  - user_id: emp_in
+    name: Ananya Iyer
+    roles: [employee]
+    department: Engineering
+    region: IN
+    clearance: internal
+
+  - user_id: emp_us
+    name: Jordan Smith
+    roles: [employee]
+    department: Sales
+    region: US
+    clearance: internal
+
+  - user_id: mgr_in
+    name: Vikram Shah
+    roles: [employee, people_manager]
+    department: Engineering
+    region: IN
+    clearance: confidential
+
+  - user_id: hr_admin
+    name: Meera Pillai
+    roles: [employee, hr_admin]
+    department: People Operations
+    region: IN
+    clearance: restricted
+
+  - user_id: contractor
+    name: Alex Chen
+    roles: [contractor]
+    department: Engineering
+    region: US
+    clearance: public

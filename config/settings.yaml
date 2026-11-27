@@ -1,0 +1,56 @@
+# Policy RAG platform configuration.
+# Any value can be overridden with an environment variable named
+# POLICY_RAG__<SECTION>__<KEY>, e.g. POLICY_RAG__LLM__PROVIDER=offline
+
+paths:
+  policies_dir: data/policies
+  portal_file: data/portal/portal_links.yaml
+  users_file: data/users.yaml
+  index_dir: .index
+  audit_log: .index/audit.jsonl
+
+chunking:
+  max_words: 160          # target chunk size (words)
+  overlap_words: 30       # sliding-window overlap inside long sections
+
+retrieval:
+  bm25_top_k: 20          # candidates from sparse retrieval
+  dense_top_k: 20         # candidates from dense retrieval
+  rrf_k: 60               # Reciprocal Rank Fusion constant
+  rerank_top_n: 12        # fused candidates sent to the reranker
+  final_top_k: 5          # chunks passed to the LLM after reranking
+  # Minimum reranker score to treat a chunk as relevant. "auto" picks a
+  # backend-specific default (cross-encoder vs lexical fallback).
+  min_rerank_score: auto
+
+embeddings:
+  # auto -> sentence-transformers if installed, else LSA (TF-IDF + SVD)
+  backend: auto
+  model: BAAI/bge-small-en-v1.5
+
+reranker:
+  # auto -> cross-encoder if installed, else lexical reranker
+  backend: auto
+  model: BAAI/bge-reranker-base
+
+llm:
+  # anthropic -> Claude via ANTHROPIC_API_KEY; offline -> extractive fallback
+  # auto -> anthropic if the SDK and key are present, else offline
+  provider: auto
+  model: claude-sonnet-5-5        # answer generation
+  fast_model: claude-haiku-5-5    # query rewriting / decomposition / judging
+  max_tokens: 800
+  temperature: 0.0
+
+guardrails:
+  injection_block_threshold: 0.6   # query risk score at which we refuse
+  injection_content_threshold: 0.5 # chunk sentence risk score at which we strip it
+
+governance:
+  expiry_warning_days: 45
+  # Functional mailboxes are business contact data, not personal PII.
+  pii_allowlist:
+    - '^(hr|it|finance|security|ethics|people|travel|procurement)[\w.-]*@acme\.com$'
+
+conversation:
+  max_turns: 6
