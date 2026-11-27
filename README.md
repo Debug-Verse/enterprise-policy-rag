@@ -1,3 +1,4 @@
+![CI](https://github.com/Debug-Verse/enterprise-policy-rag/actions/workflows/ci.yml/badge.svg)
 # Enterprise Policy Intelligence & Knowledge Platform
 
 A governed **Advanced RAG** platform for employee policy Q&A. It covers policy lookup, document discovery, portal navigation, multi-turn conversations and secure redirection of personal-data questions. It is built on **Claude** with hybrid retrieval, cross-encoder reranking, conflicting-policy resolution, document-level authorization, PII redaction, a hash-chained audit log and an evaluation suite with release gates.
